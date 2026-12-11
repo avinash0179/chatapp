@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { useAuthStore } from "../store/useAuthStore";
 import { useChatStore } from "../store/useChatStore";
 
@@ -7,9 +7,17 @@ const ChatHeader = () => {
   const { onlineUsers } = useAuthStore();
 
   return (
-    <div className="p-2.5 border-b border-base-300">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+    <header className="shrink-0 border-b border-base-300 bg-base-100 px-3 py-3 sm:px-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
+            className="btn btn-circle btn-ghost btn-sm md:hidden"
+            aria-label="Back to contacts"
+            onClick={() => setSelectedUser(null)}
+          >
+            <ArrowLeft className="size-5" />
+          </button>
           {/* Avatar */}
           <div className="avatar">
             <div className="size-10 rounded-full relative">
@@ -18,8 +26,8 @@ const ChatHeader = () => {
           </div>
 
           {/* User info */}
-          <div>
-            <h3 className="font-medium">{selectedUser.fullName}</h3>
+          <div className="min-w-0">
+            <h2 className="truncate font-semibold">{selectedUser.fullName}</h2>
             <p className="text-sm text-base-content/70">
               {onlineUsers.includes(selectedUser._id) ? "Online" : "Offline"}
             </p>
@@ -27,11 +35,16 @@ const ChatHeader = () => {
         </div>
 
         {/* Close button */}
-        <button onClick={() => setSelectedUser(null)}>
-          <X />
+        <button
+          type="button"
+          className="btn btn-circle btn-ghost btn-sm hidden md:inline-flex"
+          aria-label="Close conversation"
+          onClick={() => setSelectedUser(null)}
+        >
+          <X className="size-5" />
         </button>
       </div>
-    </div>
+    </header>
   );
 };
 export default ChatHeader;

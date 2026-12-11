@@ -6,14 +6,14 @@ const SidebarSkeleton = () => {
 
   return (
     <aside
-      className="h-full w-20 lg:w-72 border-r border-base-300 
-    flex flex-col transition-all duration-200"
+      className="flex h-full w-full flex-col border-base-300 md:border-r"
+      aria-busy="true"
     >
       {/* Header */}
       <div className="border-b border-base-300 w-full p-5">
         <div className="flex items-center gap-2">
-          <Users className="w-6 h-6" />
-          <span className="font-medium hidden lg:block">Contacts</span>
+          <Users className="size-5 text-primary" aria-hidden="true" />
+          <span className="text-xl font-bold">Messages</span>
         </div>
       </div>
 
@@ -22,12 +22,12 @@ const SidebarSkeleton = () => {
         {skeletonContacts.map((_, idx) => (
           <div key={idx} className="w-full p-3 flex items-center gap-3">
             {/* Avatar skeleton */}
-            <div className="relative mx-auto lg:mx-0">
+            <div className="relative shrink-0">
               <div className="skeleton size-12 rounded-full" />
             </div>
 
             {/* User info skeleton - only visible on larger screens */}
-            <div className="hidden lg:block text-left min-w-0 flex-1">
+            <div className="min-w-0 flex-1 text-left">
               <div className="skeleton h-4 w-32 mb-2" />
               <div className="skeleton h-3 w-16" />
             </div>

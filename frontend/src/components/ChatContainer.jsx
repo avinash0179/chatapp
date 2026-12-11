@@ -35,58 +35,63 @@ const ChatContainer = () => {
 
   if (isMessagesLoading) {
     return (
-      <div className="flex-1 flex flex-col overflow-auto">
+      <section className="flex min-w-0 flex-1 flex-col overflow-hidden bg-base-200/45" aria-busy="true">
         <ChatHeader />
         <MessageSkeleton />
         <MessageInput />
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="flex-1 flex flex-col overflow-auto">
+    <section className="flex min-w-0 flex-1 flex-col overflow-hidden bg-base-200/45">
       <ChatHeader />
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 space-y-4 overflow-y-auto px-3 py-5 sm:px-6">
+        {messages.length === 0 && (
+          <p className="pt-8 text-center text-sm text-base-content/70">No messages yet. Say hello!</p>
+        )}
         {messages.map((message) => (
           <div
             key={message._id}
             className={`chat ${message.senderId === authUser._id ? "chat-end" : "chat-start"}`}
-            ref={messageEndRef}
           >
             <div className=" chat-image avatar">
-              <div className="size-10 rounded-full border">
+              <div className="size-8 rounded-full border border-base-300 sm:size-9">
                 <img
                   src={
                     message.senderId === authUser._id
                       ? authUser.profilePic || "/avatar.png"
                       : selectedUser.profilePic || "/avatar.png"
                   }
-                  alt="profile pic"
+                  alt=""
                 />
               </div>
             </div>
             <div className="chat-header mb-1">
-              <time className="text-xs opacity-50 ml-1">
+              <time className="ml-1 text-xs text-base-content/70">
                 {formatMessageTime(message.createdAt)}
               </time>
             </div>
-            <div className="chat-bubble flex flex-col">
+            <div className={`chat-bubble flex flex-col gap-2 rounded-2xl [overflow-wrap:anywhere] ${
+              message.senderId === authUser._id ? "chat-bubble-primary" : "bg-base-300 text-base-content"
+            }`}>
               {message.image && (
                 <img
                   src={message.image}
                   alt="Attachment"
-                  className="sm:max-w-[200px] rounded-md mb-2"
+                  className="max-h-64 max-w-full rounded-lg object-contain sm:max-w-[240px]"
                 />
               )}
               {message.text && <p>{message.text}</p>}
             </div>
           </div>
         ))}
+        <div ref={messageEndRef} aria-hidden="true" />
       </div>
 
       <MessageInput />
-    </div>
+    </section>
   );
 };
 export default ChatContainer;

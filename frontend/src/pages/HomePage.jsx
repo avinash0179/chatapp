@@ -8,17 +8,14 @@ const HomePage = () => {
   const { selectedUser } = useChatStore();
 
   return (
-    <div className="h-screen bg-base-200">
-      <div className="flex items-center justify-center pt-20 px-4">
-        <div className="bg-base-100 rounded-lg shadow-cl w-full max-w-6xl h-[calc(100vh-8rem)]">
-          <div className="flex h-full rounded-lg overflow-hidden">
-            <Sidebar />
-
-            {!selectedUser ? <NoChatSelected /> : <ChatContainer />}
-          </div>
+    <main className="h-[100dvh] bg-base-200 bg-[radial-gradient(ellipse_at_top,hsl(215_85%_55%/0.13),transparent_60%)] px-3 pb-3 pt-[4.75rem] sm:px-6 sm:pb-6 sm:pt-[5.5rem]">
+      <div className="mx-auto flex h-full max-w-7xl overflow-hidden rounded-2xl border border-base-content/10 bg-base-100 shadow-2xl shadow-black/20 sm:rounded-3xl">
+        <div className={`${selectedUser ? "hidden md:flex" : "flex"} w-full shrink-0 md:w-72 lg:w-80`}>
+          <Sidebar />
         </div>
+        {selectedUser ? <ChatContainer /> : <NoChatSelected />}
       </div>
-    </div>
+    </main>
   );
 };
 export default HomePage;

@@ -59,7 +59,7 @@ const MessageInput = () => {
   };
 
   return (
-    <div className="p-4 w-full border-t border-base-300">
+    <div className="w-full shrink-0 border-t border-base-300 bg-base-100 p-3 sm:p-4">
       {/* Image Preview */}
       {imagePreview && (
         <div className="mb-3 flex items-center gap-2">
@@ -74,6 +74,7 @@ const MessageInput = () => {
               className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-base-300
                          flex items-center justify-center hover:bg-base-200"
               type="button"
+              aria-label="Remove attachment"
             >
               <X className="size-3" />
             </button>
@@ -83,10 +84,11 @@ const MessageInput = () => {
 
       {/* Input Form */}
       <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-        <div className="flex-1 flex gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <input
             type="text"
-            className="w-full input input-bordered rounded-lg input-sm sm:input-md"
+            className="input input-bordered min-w-0 flex-1 rounded-xl bg-base-200"
+            aria-label="Message"
             placeholder="Type a message..."
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -104,8 +106,8 @@ const MessageInput = () => {
           {/* Image Upload Button */}
           <button
             type="button"
-            className={`hidden sm:flex btn btn-circle hover:bg-base-300 transition-colors
-                        ${imagePreview ? "text-emerald-500" : "text-zinc-400"}`}
+            className={`btn btn-circle btn-ghost shrink-0 ${imagePreview ? "text-primary" : "text-base-content/70"}`}
+            aria-label="Attach image"
             onClick={() => fileInputRef.current?.click()}
           >
             <Image size={20} />
@@ -115,7 +117,8 @@ const MessageInput = () => {
         {/* Send Button */}
         <button
           type="submit"
-          className="btn btn-sm btn-circle"
+          className="btn btn-primary btn-circle shrink-0"
+          aria-label={isSending ? "Sending message" : "Send message"}
           disabled={(!text.trim() && !imagePreview) || isSending}
         >
           {isSending ? (
