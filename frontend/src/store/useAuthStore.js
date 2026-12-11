@@ -83,23 +83,26 @@ export const useAuthStore = create((set, get) => ({
   },
 
   connectSocket: () => {
-    const { authUser } = get();
-    if (!authUser || get().socket?.connected) return;
+    const { authUser, socket: existingSocket } = get();
+    if (!authUser || existingSocket) return;
 
     const socket = io(BASE_URL, {
+      autoConnect: false,
       query: {
         userId: authUser._id,
       },
     });
-    socket.connect();
-
-    set({ socket: socket });
-
     socket.on("getOnlineUsers", (userIds) => {
       set({ onlineUsers: userIds });
     });
+    socket.on("connect", () => socket.emit("requestOnlineUsers"));
+    socket.on("disconnect", () => set({ onlineUsers: [] }));
+
+    set({ socket });
+    socket.connect();
   },
   disconnectSocket: () => {
-    if (get().socket?.connected) get().socket.disconnect();
+    get().socket?.disconnect();
+    set({ socket: null, onlineUsers: [] });
   },
 }));

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, Eye, EyeOff, Loader2, Lock, Mail, User } from "lucide-react";
 import "./AuthForm.css";
 
-const nameField = { name: "fullName", label: "Full name", placeholder: "Jane Doe", autoComplete: "name", pattern: ".*\\S.*", Icon: User };
+const nameField = { name: "fullName", label: "Full name", placeholder: "Name", autoComplete: "name", pattern: ".*\\S.*", Icon: User };
 const emailField = { name: "email", label: "Email", placeholder: "name@example.com", autoComplete: "username", Icon: Mail };
 
 export default function AuthForm({ isSignUp = false, pending, submit }) {
